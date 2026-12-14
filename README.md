@@ -1,5 +1,7 @@
 # BizTest Gen — Generator Kart Pracy i Sprawdzianów (Moduł 3)
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [BizTest na CappySoft.pl](https://cappysoft.pl/2026/11/17/biztest/)
+
 Lokalny (offline-first) generator kart pracy, quizów i zadań obliczeniowych dla przedmiotu
 **Biznes i Zarządzanie**. Tworzy warianty dla grup A–F z innymi liczbami i inną kolejnością
 odpowiedzi, a do tego klucz odpowiedzi dla nauczyciela. Druk i PDF obsługuje przeglądarka (bez serwera).
