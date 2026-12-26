@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="BizTest Gen – offline generator of worksheets and tests for Business & Management classes.">
   <title>BizTest Gen</title>
+  <meta name="cappy-a11y" content="v1">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232457d6'/%3E%3Cpath d='M9 8h9a5 5 0 0 1 1.6 9.7A5 5 0 0 1 18 27H9z' fill='%23fff'/%3E%3C/svg%3E">
 
   <!-- Wczesne ustawienie motywu, aby uniknąć „mignięcia” jasnego tła -->
@@ -28,10 +29,13 @@
   <link rel="stylesheet" href="css/skins/ledger.css">
   <link rel="stylesheet" href="css/skins/market.css">
   <link rel="stylesheet" href="css/skins/classroom.css">
+  <link rel="stylesheet" href="css/cappy-a11y.css">
   <link rel="stylesheet" href="css/print-a4.css">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="app.skip">Przejdź do treści</a>
+  <div id="a11y-polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="a11y-alert" class="sr-only" role="alert"></div>
 
   <!-- ============ NAGŁÓWEK ============ -->
   <header class="app-header">
@@ -42,7 +46,7 @@
         <path d="M12 12h5.5a1.8 1.8 0 0 1 0 3.6H12zM12 19h6a1.9 1.9 0 0 1 0 3.8h-6z" fill="currentColor"/>
       </svg>
       <div class="brand__text">
-        <span class="brand__name">BizTest Gen</span>
+        <h1 class="brand__name">BizTest Gen</h1>
         <span class="brand__tag" data-i18n="app.tagline">Generator kart pracy i sprawdzianów</span>
       </div>
     </div>
@@ -92,9 +96,9 @@
   </header>
 
   <!-- Pasek notowań (widoczny tylko w stylu „Parkiet giełdowy”) -->
-  <div class="ticker" aria-hidden="true"><div class="ticker__track" id="ticker-track"></div></div>
+  <div class="ticker"><div class="ticker__track" id="ticker-track" aria-hidden="true"></div><button type="button" class="ticker__stop" id="ticker-stop"></button></div>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- ============ WIDOK: GENERATOR ============ -->
     <section class="view view--generator" id="view-generator" role="tabpanel" aria-labelledby="tab-generator">
       <aside class="panel panel--settings">
@@ -139,8 +143,8 @@
             </label>
           </div>
           <div class="field">
-            <span class="field__label" data-i18n="gen.topics">Działy</span>
-            <div class="chips" id="gen-topics"></div>
+            <span class="field__label" id="gen-topics-label" data-i18n="gen.topics">Działy</span>
+            <div class="chips" id="gen-topics" role="group" aria-labelledby="gen-topics-label"></div>
           </div>
           <label class="check">
             <input type="checkbox" id="gen-include-custom">
@@ -217,7 +221,7 @@
             </button>
           </div>
         </div>
-        <div class="preview-scroll">
+        <div class="preview-scroll" role="group" tabindex="0" data-i18n-aria="preview.title">
           <div class="preview-pages" id="gen-preview"></div>
         </div>
       </section>
@@ -246,7 +250,7 @@
               </button>
             </div>
           </div>
-          <div class="preview-scroll preview-scroll--live">
+          <div class="preview-scroll preview-scroll--live" role="group" tabindex="0" data-i18n-aria="builder.livePreview">
             <div class="preview-pages preview-pages--live" id="builder-preview"></div>
           </div>
         </section>
@@ -270,6 +274,7 @@
         <div class="library" id="library-list"></div>
       </section>
     </section>
+    <div id="toast-region" class="toast-region"></div>
   </main>
 
   <!-- ============ STOPKA ============ -->
@@ -279,10 +284,10 @@
 
   <!-- Kopia podglądu używana wyłącznie podczas drukowania -->
   <div id="print-root" aria-hidden="true"></div>
-  <div id="toast-region" class="toast-region" aria-live="polite"></div>
 
   <!-- ============ SKRYPTY (kolejność ma znaczenie) ============ -->
   <!-- narzędzia -->
+  <script src="js/cappy-a11y.js"></script>
   <script src="js/utils/dom.js"></script>
   <script src="js/utils/storage.js"></script>
   <script src="js/utils/events.js"></script>

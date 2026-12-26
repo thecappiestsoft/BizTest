@@ -26,8 +26,8 @@ html[data-skin="market"][data-theme="light"] {
   --text: #0d1626;
   --text-muted: #51617b;
   --text-faint: #8593aa;
-  --accent: #15803d;
-  --accent-hover: #166534;
+  --accent: #11692f; /* cappy-a11y v1: kontrast */
+  --accent-hover: #0f5527;
   --accent-contrast: #ffffff;
   --accent-soft: rgba(21, 128, 61, 0.10);
   --danger: #dc2626;
@@ -114,7 +114,7 @@ html[data-skin="market"] .panel::after {
   background: linear-gradient(90deg, var(--up), var(--info) 60%, transparent);
 }
 html[data-skin="market"] .panel__title { font-family: var(--mono); color: var(--info); letter-spacing: 0.1em; }
-html[data-skin="market"] .panel__title::before { content: "● "; color: var(--up); animation: market-blink 1.6s steps(2) infinite; }
+html[data-skin="market"] .panel__title::before { content: "● "; color: var(--up); animation: market-blink 1.6s steps(2) 3; /* cappy-a11y v1: miga najwyżej 5 s */ }
 @keyframes market-blink { 50% { opacity: 0.25; } }
 @media (prefers-reduced-motion: reduce) { html[data-skin="market"] .panel__title::before { animation: none; } }
 
