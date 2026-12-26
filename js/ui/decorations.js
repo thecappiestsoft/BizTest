@@ -41,7 +41,23 @@
     renderDoodle();
   }
 
+  /** cappy-a11y v1: ruchomy pasek można zatrzymać (2.2.2). */
+  function syncTicker() {
+    const btn = document.getElementById('ticker-stop');
+    const off = NS.Storage.get('ticker', 'on') === 'off';
+    document.querySelector('.ticker').classList.toggle('is-stopped', off);
+    btn.textContent = off ? '▶' : '❚❚';
+    btn.title = I.t(off ? 'a11y.tickerStart' : 'a11y.tickerStop');
+    btn.setAttribute('aria-label', btn.title);
+  }
+
   function init() {
+    document.getElementById('ticker-stop').addEventListener('click', () => {
+      NS.Storage.set('ticker', NS.Storage.get('ticker', 'on') === 'off' ? 'on' : 'off');
+      syncTicker();
+    });
+    syncTicker();
+    NS.Bus.on('lang:changed', syncTicker);
     render();
     NS.Bus.on('lang:changed', render);
   }

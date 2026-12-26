@@ -10,14 +10,14 @@
     if (!region) return;
     const el = document.createElement('div');
     el.className = 'toast toast--' + (kind || 'info');
-    el.setAttribute('role', kind === 'error' ? 'alert' : 'status');
     el.textContent = message;
+    announce(message, kind === 'error'); // cappy-a11y v1: komunikat czyta stały region, nie znikający dymek
     region.appendChild(el);
     requestAnimationFrame(() => el.classList.add('is-visible'));
     setTimeout(() => {
       el.classList.remove('is-visible');
       setTimeout(() => el.remove(), 300);
-    }, ms || 3200);
+    }, ms || (kind === 'error' ? 6000 : 3200));
   }
 
   NS.Toast = { show };

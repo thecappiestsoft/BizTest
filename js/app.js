@@ -64,10 +64,15 @@
     NS.Decorations.init();
     NS.LanguageSwitch.init();
     initTabs();
+    document.querySelector('.skip-link').addEventListener('click', (e) => {
+      e.preventDefault(); // adres (#...) jest zajęty przez zakładki
+      document.getElementById('main').focus();
+    });
     NS.GeneratorView.init();
     NS.BuilderView.init();
 
     NS.Bus.on('lang:changed', () => {
+      ['a11y-polite', 'a11y-alert'].forEach((id) => (document.getElementById(id).textContent = ''));
       NS.GeneratorView.refresh();
       NS.BuilderView.refresh();
     });

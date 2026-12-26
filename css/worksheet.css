@@ -103,6 +103,7 @@
 .tf { width: 100%; margin-top: 2mm; border-collapse: collapse; font-size: 10.5pt; }
 .tf th, .tf td { border: var(--ws-border-w) solid var(--ws-line); padding: 1.6mm 2.2mm; vertical-align: middle; }
 .tf th { font-family: var(--font-sheet-ui); font-size: 9pt; background: var(--ws-fill); text-align: left; }
+.tf .tf__blank { background: var(--ws-fill); }
 .tf__no { width: 7mm; text-align: center; }
 .tf__mark { width: 11mm; text-align: center !important; }
 .tf__box { display: inline-block; width: 4mm; height: 4mm; border: 1px solid var(--ws-ink); }
@@ -115,7 +116,7 @@
 .scratch { position: relative; margin-top: 2.5mm; border: var(--ws-border-w) solid var(--ws-line); overflow: hidden; }
 .scratch__svg { display: block; width: 100%; height: 100%; }
 .scratch__line { stroke: var(--ws-grid); stroke-width: 0.8; }
-.scratch__label { position: absolute; top: 1mm; left: 1.5mm; padding: 0 1mm; font-family: var(--font-sheet-ui); font-size: 7.5pt; color: #777; background: #fff; }
+.scratch__label { position: absolute; top: 1mm; left: 1.5mm; padding: 0 1mm; font-family: var(--font-sheet-ui); font-size: 7.5pt; color: #666; background: #fff; }
 .answer-line { display: flex; align-items: baseline; gap: 2mm; margin-top: 2.5mm; font-family: var(--font-sheet-ui); font-weight: 700; font-size: 10pt; }
 .answer-line__fill { flex: 1; border-bottom: 1px dotted var(--ws-ink); height: 1em; }
 

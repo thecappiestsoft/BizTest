@@ -136,9 +136,13 @@
   }
 
   function removeBtn(list, index) {
+    // cappy-a11y v1: nazwa mówi, co zostanie usunięte
+    const item = draft[list][index];
+    const what = (list === 'options' ? String.fromCharCode(65 + index) : String(index + 1)) + (item.name ? ' (' + item.name + ')' : '');
+    const label = esc(I.t('a11y.named', { name: I.t('builder.remove'), what }));
     const min = LIMITS[list][0];
     const disabled = draft[list].length <= min ? ' disabled' : '';
-    return '<button type="button" class="btn btn--icon btn--ghost row__remove" data-action="remove" data-list="' + list + '" data-index="' + index + '" aria-label="' + esc(I.t('builder.remove')) + '" title="' + esc(I.t('builder.remove')) + '"' + disabled + '>' +
+    return '<button type="button" class="btn btn--icon btn--ghost row__remove" data-action="remove" data-list="' + list + '" data-index="' + index + '" aria-label="' + label + '" title="' + esc(I.t('builder.remove')) + '"' + disabled + '>' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>';
   }
 
@@ -172,9 +176,9 @@
         .map(
           (o, i) =>
             '<div class="row">' +
-            '<label class="row__correct" title="' + esc(I.t('builder.markCorrect')) + '"><input type="radio" name="sc-correct" data-list="options" data-index="' + i + '" data-prop="correct"' + (o.correct ? ' checked' : '') + '><span class="sr-only">' + esc(I.t('builder.markCorrect')) + '</span></label>' +
+            '<label class="row__correct" title="' + esc(I.t('builder.markCorrect')) + '"><input type="radio" name="sc-correct" data-list="options" data-index="' + i + '" data-prop="correct"' + (o.correct ? ' checked' : '') + '><span class="sr-only">' + esc(I.t('builder.markCorrect')) + ' ' + String.fromCharCode(65 + i) + '</span></label>' +
             '<span class="row__letter">' + String.fromCharCode(65 + i) + '</span>' +
-            '<input type="text" data-list="options" data-index="' + i + '" data-prop="text" value="' + esc(o.text) + '" placeholder="' + esc(I.t('builder.optionPlaceholder')) + '">' +
+            '<input type="text" data-list="options" data-index="' + i + '" data-prop="text" value="' + esc(o.text) + '" placeholder="' + esc(I.t('builder.optionPlaceholder')) + '" aria-label="' + esc(I.t('builder.optionPlaceholder')) + ' ' + String.fromCharCode(65 + i) + '">' +
             removeBtn('options', i) +
             '</div>'
         )
@@ -192,8 +196,8 @@
           (s, i) =>
             '<div class="row">' +
             '<span class="row__letter">' + (i + 1) + '.</span>' +
-            '<input type="text" data-list="statements" data-index="' + i + '" data-prop="text" value="' + esc(s.text) + '" placeholder="' + esc(I.t('builder.statementPlaceholder')) + '">' +
-            '<select data-list="statements" data-index="' + i + '" data-prop="correct" aria-label="' + esc(I.t('builder.truth')) + '">' +
+            '<input type="text" data-list="statements" data-index="' + i + '" data-prop="text" value="' + esc(s.text) + '" placeholder="' + esc(I.t('builder.statementPlaceholder')) + '" aria-label="' + esc(I.t('builder.statementPlaceholder')) + ' ' + (i + 1) + '">' +
+            '<select data-list="statements" data-index="' + i + '" data-prop="correct" aria-label="' + esc(I.t('builder.truth')) + ' ' + (i + 1) + '">' +
             '<option value="true"' + (s.correct ? ' selected' : '') + '>' + esc(I.t('builder.true')) + '</option>' +
             '<option value="false"' + (!s.correct ? ' selected' : '') + '>' + esc(I.t('builder.false')) + '</option></select>' +
             removeBtn('statements', i) +
@@ -220,11 +224,11 @@
         .map(
           (v, i) =>
             '<tr>' +
-            '<td><input type="text" data-list="variables" data-index="' + i + '" data-prop="name" value="' + esc(v.name) + '" spellcheck="false" aria-label="' + esc(I.t('builder.varName')) + '"></td>' +
-            '<td><input type="text" inputmode="decimal" data-list="variables" data-index="' + i + '" data-prop="min" value="' + esc(v.min) + '" aria-label="min"></td>' +
-            '<td><input type="text" inputmode="decimal" data-list="variables" data-index="' + i + '" data-prop="max" value="' + esc(v.max) + '" aria-label="max"></td>' +
-            '<td><input type="text" inputmode="decimal" data-list="variables" data-index="' + i + '" data-prop="step" value="' + esc(v.step) + '" aria-label="' + esc(I.t('builder.varStep')) + '"></td>' +
-            '<td><input type="text" data-list="variables" data-index="' + i + '" data-prop="values" value="' + esc(v.values) + '" placeholder="5, 8, 23" aria-label="' + esc(I.t('builder.varValues')) + '"></td>' +
+            '<td><input type="text" data-list="variables" data-index="' + i + '" data-prop="name" value="' + esc(v.name) + '" spellcheck="false" aria-label="' + esc(I.t('a11y.row', { name: I.t('builder.varName'), n: i + 1 })) + '"></td>' +
+            '<td><input type="text" inputmode="decimal" data-list="variables" data-index="' + i + '" data-prop="min" value="' + esc(v.min) + '" aria-label="' + esc(I.t('a11y.row', { name: 'min', n: i + 1 })) + '"></td>' +
+            '<td><input type="text" inputmode="decimal" data-list="variables" data-index="' + i + '" data-prop="max" value="' + esc(v.max) + '" aria-label="' + esc(I.t('a11y.row', { name: 'max', n: i + 1 })) + '"></td>' +
+            '<td><input type="text" inputmode="decimal" data-list="variables" data-index="' + i + '" data-prop="step" value="' + esc(v.step) + '" aria-label="' + esc(I.t('a11y.row', { name: I.t('builder.varStep'), n: i + 1 })) + '"></td>' +
+            '<td><input type="text" data-list="variables" data-index="' + i + '" data-prop="values" value="' + esc(v.values) + '" placeholder="5, 8, 23" aria-label="' + esc(I.t('a11y.row', { name: I.t('builder.varValues'), n: i + 1 })) + '"></td>' +
             '<td>' + removeBtn('variables', i) + '</td></tr>'
         )
         .join('');
@@ -232,20 +236,20 @@
         .map(
           (dv, i) =>
             '<tr>' +
-            '<td><input type="text" data-list="derived" data-index="' + i + '" data-prop="name" value="' + esc(dv.name) + '" spellcheck="false" aria-label="' + esc(I.t('builder.varName')) + '"></td>' +
-            '<td><input type="text" class="mono" data-list="derived" data-index="' + i + '" data-prop="expr" value="' + esc(dv.expr) + '" spellcheck="false" aria-label="' + esc(I.t('builder.expr')) + '"></td>' +
-            '<td class="derived__status" data-derived-status="' + i + '"></td>' +
+            '<td><input type="text" data-list="derived" data-index="' + i + '" data-prop="name" value="' + esc(dv.name) + '" spellcheck="false" aria-label="' + esc(I.t('a11y.row', { name: I.t('builder.varName'), n: i + 1 })) + '"></td>' +
+            '<td><input type="text" class="mono" data-list="derived" data-index="' + i + '" data-prop="expr" value="' + esc(dv.expr) + '" spellcheck="false" aria-label="' + esc(I.t('a11y.row', { name: I.t('builder.expr'), n: i + 1 })) + '" aria-describedby="derived-status-' + i + '"></td>' +
+            '<td class="derived__status" id="derived-status-' + i + '" data-derived-status="' + i + '"></td>' +
             '<td>' + removeBtn('derived', i) + '</td></tr>'
         )
         .join('');
       return (
         '<fieldset class="rows"><legend>' + esc(I.t('builder.variables')) + '</legend>' +
         '<p class="hint">' + esc(I.t('builder.variablesHint')) + '</p>' +
-        '<div class="table-scroll"><table class="param-table"><thead><tr><th>' + esc(I.t('builder.varName')) + '</th><th>min</th><th>max</th><th>' + esc(I.t('builder.varStep')) + '</th><th>' + esc(I.t('builder.varValues')) + '</th><th></th></tr></thead><tbody>' + varRows + '</tbody></table></div>' +
+        '<div class="table-scroll"><table class="param-table"><thead><tr><th>' + esc(I.t('builder.varName')) + '</th><th>min</th><th>max</th><th>' + esc(I.t('builder.varStep')) + '</th><th>' + esc(I.t('builder.varValues')) + '</th><td></td></tr></thead><tbody>' + varRows + '</tbody></table></div>' +
         addBtn('variables', 'builder.addVariable') + '</fieldset>' +
         '<fieldset class="rows"><legend>' + esc(I.t('builder.derived')) + '</legend>' +
         '<p class="hint">' + esc(I.t('builder.derivedHint', { fns: NS.MathParser.FUNCTION_NAMES.join(', ') })) + '</p>' +
-        '<div class="table-scroll"><table class="param-table param-table--derived"><thead><tr><th>' + esc(I.t('builder.varName')) + '</th><th>' + esc(I.t('builder.expr')) + '</th><th>' + esc(I.t('builder.sample')) + '</th><th></th></tr></thead><tbody>' + derRows + '</tbody></table></div>' +
+        '<div class="table-scroll"><table class="param-table param-table--derived"><thead><tr><th>' + esc(I.t('builder.varName')) + '</th><th>' + esc(I.t('builder.expr')) + '</th><th>' + esc(I.t('builder.sample')) + '</th><td></td></tr></thead><tbody>' + derRows + '</tbody></table></div>' +
         addBtn('derived', 'builder.addDerived') + '</fieldset>' +
         '<div class="token-bar"><span class="hint">' + esc(I.t('builder.insertHint')) + '</span><span class="tokens" id="builder-tokens"></span></div>' +
         field(I.t('builder.promptTemplate'), '<textarea rows="4" data-field="promptTemplate" placeholder="' + esc(I.t('builder.promptTemplatePlaceholder')) + '">' + esc(draft.promptTemplate) + '</textarea>') +
@@ -254,11 +258,16 @@
     },
   };
 
+  /** cappy-a11y v1: formularz rysuje się od nowa, fokus klawiatury zostaje na swoim miejscu. */
   function renderForm() {
+    keepFocus(els.form, drawForm, () => els.form.querySelector('select'));
+  }
+
+  function drawForm() {
     els.form.innerHTML =
       commonFields() +
       typeForms[draft.type]() +
-      '<div class="form-errors" id="builder-errors" role="alert" hidden></div>' +
+      '<div class="form-errors" id="builder-errors" role="group" tabindex="-1" hidden></div>' +
       '<div class="form-actions">' +
       '<button type="button" class="btn btn--primary" data-action="save">' + esc(I.t(draft.id ? 'builder.update' : 'builder.save')) + '</button>' +
       '<button type="button" class="btn" data-action="reset">' + esc(I.t(draft.id ? 'builder.cancelEdit' : 'builder.clearForm')) + '</button>' +
@@ -326,6 +335,7 @@
     const el = e.target;
     const fieldName = el.getAttribute('data-field');
     const list = el.getAttribute('data-list');
+    if (el.value) clearInvalid(el);
 
     if (fieldName) {
       if (fieldName === 'type') {
@@ -380,15 +390,20 @@
       }[list];
       if (draft[list].length < LIMITS[list][1]) draft[list].push(fresh);
       saveDraft();
+      const keyboard = btn.matches(':focus-visible');
       renderForm();
+      if (keyboard) els.form.querySelector('input:not([type="radio"])[data-list="' + list + '"][data-index="' + (draft[list].length - 1) + '"]').focus();
     } else if (action === 'remove') {
       const index = Number(btn.getAttribute('data-index'));
       if (draft[list].length > LIMITS[list][0]) {
         const removed = draft[list].splice(index, 1)[0];
         if (list === 'options' && removed.correct && draft.options.length) draft.options[0].correct = true;
+        announce(I.t('a11y.removed'));
       }
       saveDraft();
+      const keyboard = btn.matches(':focus-visible');
       renderForm();
+      if (keyboard && !document.activeElement.closest('.row, .param-table')) (els.form.querySelector('[data-action="remove"][data-list="' + list + '"]:not([disabled])') || els.form.querySelector('[data-action="add"][data-list="' + list + '"]')).focus();
     } else if (action === 'insert') {
       insertToken('{{' + btn.getAttribute('data-token') + '}}');
     } else if (action === 'save') {
@@ -420,6 +435,23 @@
     saveQuestion();
   }
 
+  /** cappy-a11y v1: puste wymagane pola są oznaczone i połączone z listą błędów. */
+  function markInvalid() {
+    els.form.querySelectorAll('textarea, [data-list="options"][data-prop="text"], [data-list="statements"][data-prop="text"]').forEach((f) => {
+      const bad = !f.value.trim();
+      if (bad) {
+        f.setAttribute('aria-invalid', 'true');
+        f.setAttribute('aria-describedby', 'builder-errors');
+      } else clearInvalid(f);
+    });
+  }
+
+  function clearInvalid(f) {
+    if (!f.hasAttribute('aria-invalid')) return;
+    f.removeAttribute('aria-invalid');
+    f.removeAttribute('aria-describedby');
+  }
+
   function saveQuestion() {
     const q = draftToQuestion(draft);
     const errors = NS.CustomBank.validate(q);
@@ -427,6 +459,8 @@
     if (errors.length) {
       box.hidden = false;
       box.innerHTML = '<strong>' + esc(I.t('builder.fixErrors')) + '</strong><ul>' + errors.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>';
+      markInvalid();
+      box.focus();
       return;
     }
     box.hidden = true;
@@ -448,17 +482,20 @@
       return;
     }
     els.library.innerHTML = items
-      .map(
-        (q) =>
+      .map((q) => {
+        const what = Meta.previewText(q, 60);
+        const lab = (key) => ' aria-label="' + esc(I.t('a11y.named', { name: I.t(key), what })) + '"';
+        return (
           '<article class="lib-card' + (draft.id === q.id ? ' is-editing' : '') + '">' +
           '<div class="lib-card__meta">' + Meta.badges(q) + '<span class="lib-card__topic">' + esc(Meta.topicLabel(q.topic)) + '</span></div>' +
           '<p class="lib-card__text">' + esc(Meta.previewText(q, 180)) + '</p>' +
           '<div class="lib-card__actions">' +
-          '<button type="button" class="btn btn--small" data-lib="edit" data-id="' + esc(q.id) + '">' + esc(I.t('library.edit')) + '</button>' +
-          '<button type="button" class="btn btn--small" data-lib="duplicate" data-id="' + esc(q.id) + '">' + esc(I.t('library.duplicate')) + '</button>' +
-          '<button type="button" class="btn btn--small btn--danger" data-lib="delete" data-id="' + esc(q.id) + '">' + esc(I.t('library.delete')) + '</button>' +
+          '<button type="button" class="btn btn--small" data-lib="edit" data-id="' + esc(q.id) + '"' + lab('library.edit') + '>' + esc(I.t('library.edit')) + '</button>' +
+          '<button type="button" class="btn btn--small" data-lib="duplicate" data-id="' + esc(q.id) + '"' + lab('library.duplicate') + '>' + esc(I.t('library.duplicate')) + '</button>' +
+          '<button type="button" class="btn btn--small btn--danger" data-lib="delete" data-id="' + esc(q.id) + '"' + lab('library.delete') + '>' + esc(I.t('library.delete')) + '</button>' +
           '</div></article>'
-      )
+        );
+      })
       .join('');
   }
 
@@ -475,7 +512,8 @@
       saveDraft();
       renderForm();
       renderLibrary();
-      els.form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      els.form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      els.form.querySelector('select').focus({ preventScroll: true });
     } else if (action === 'delete') {
       NS.Dialog.confirm(I.t('library.confirmDelete'), { confirmLabel: I.t('library.delete'), danger: true }).then((ok) => {
         if (!ok) return;
@@ -484,6 +522,7 @@
           draft = emptyDraft();
           renderForm();
         }
+        (els.library.querySelector('[data-lib]') || els.importBtn).focus();
         NS.Toast.show(I.t('library.deleted'), 'info');
       });
     }
@@ -530,6 +569,7 @@
     els.reroll.addEventListener('click', () => {
       previewSeed = (Math.random() * 1e9) >>> 0;
       updatePreview();
+      announce(I.t('a11y.previewChanged'));
     });
     els.library.addEventListener('click', onLibraryClick);
     els.exportBtn.addEventListener('click', () => {

@@ -36,6 +36,17 @@ BizTest.I18n.register('en', {
       ['UNEMPLOYMENT', '5.2%', 'down'],
     ],
   },
+  // cappy-a11y v1
+  a11y: {
+    tickerStop: 'Stop the ticker',
+    tickerStart: 'Start the ticker',
+    visible: 'Visible questions: {n}',
+    row: '{name}, row {n}',
+    item: '{name} {n}',
+    named: '{name}: {what}',
+    previewChanged: 'Preview changed',
+    removed: 'Removed',
+  },
   dialog: {
     ok: 'OK',
     cancel: 'Cancel',

@@ -36,6 +36,17 @@ BizTest.I18n.register('pl', {
       ['BEZROBOCIE', '5,2%', 'down'],
     ],
   },
+  // cappy-a11y v1
+  a11y: {
+    tickerStop: 'Zatrzymaj pasek notowań',
+    tickerStart: 'Uruchom pasek notowań',
+    visible: 'Widoczne zadania: {n}',
+    row: '{name}, wiersz {n}',
+    item: '{name} {n}',
+    named: '{name}: {what}',
+    previewChanged: 'Podgląd zmieniony',
+    removed: 'Usunięto',
+  },
   dialog: {
     ok: 'OK',
     cancel: 'Anuluj',

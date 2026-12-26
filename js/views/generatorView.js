@@ -126,7 +126,7 @@
     });
     let html = '';
     byTopic.forEach((items, topicId) => {
-      html += '<div class="qgroup"><div class="qgroup__title">' + esc(Meta.topicLabel(topicId)) +
+      html += '<div class="qgroup" role="group" aria-label="' + esc(Meta.topicLabel(topicId)) + '"><div class="qgroup__title">' + esc(Meta.topicLabel(topicId)) +
         ' <span class="qgroup__count">' + items.length + '</span></div>';
       items.forEach((q) => {
         html +=
@@ -140,6 +140,11 @@
     });
     els.list.innerHTML = html;
     renderSummary();
+  }
+
+  /** cappy-a11y v1: po filtrowaniu czytnik słyszy, ile zadań widać. */
+  function sayVisible() {
+    announce(I.t('a11y.visible', { n: visibleQuestions().length }));
   }
 
   function renderSummary() {
@@ -229,6 +234,7 @@
   function changeZoom(delta) {
     state.zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Math.round((state.zoom + delta) * 10) / 10));
     applyZoom();
+    announce(els.zoomValue.textContent);
     saveSettings();
   }
 
@@ -268,6 +274,7 @@
     els.seedRandom.addEventListener('click', () => {
       state.seed = NS.PRNG.randomSeedCode();
       els.seed.value = state.seed;
+      announce(state.seed);
       if (state.test) generate(true);
     });
 
@@ -275,11 +282,13 @@
       state.level = els.level.value;
       saveSettings();
       renderList();
+      sayVisible();
     });
 
     els.search.addEventListener('input', debounce(() => {
       state.search = els.search.value;
       renderList();
+      sayVisible();
     }, 150));
 
     els.topics.addEventListener('change', (e) => {
@@ -288,6 +297,7 @@
       else state.topics.delete(input.value);
       saveSettings();
       renderList();
+      sayVisible();
     });
 
     els.includeCustom.addEventListener('change', () => {

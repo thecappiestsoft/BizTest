@@ -75,8 +75,8 @@
         )
         .join('');
       return (
-        '<table class="tf"><thead><tr><th></th><th>' + esc(I.t('sheet.statement')) + '</th>' +
-        '<th class="tf__mark">' + esc(I.t('sheet.trueShort')) + '</th><th class="tf__mark">' + esc(I.t('sheet.falseShort')) +
+        '<table class="tf"><thead><tr><td class="tf__blank"></td><th scope="col">' + esc(I.t('sheet.statement')) + '</th>' +
+        '<th scope="col" class="tf__mark">' + esc(I.t('sheet.trueShort')) + '</th><th scope="col" class="tf__mark">' + esc(I.t('sheet.falseShort')) +
         '</th></tr></thead><tbody>' + rows + '</tbody></table>'
       );
     },
